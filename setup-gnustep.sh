@@ -535,7 +535,107 @@ if $missing_config; then
   info "Some config files missing. Run WindowMaker and configure via WPrefs"
 fi
 
-# ─── 12. VERIFY SCRIPTS ───
+# ─── 12. SEARCH PATHS (ICON/PIXMAP) ───
+# WPrefs -> Miscellaneous -> Search Path Configuration. Keeps the WindowMaker
+# config's IconPath/PixmapPath lists populated with the system icon dirs. Note:
+# WM icon lookup is FLAT (wfindfile joins path + filename, exact name), so these
+# paths only resolve icon files placed directly inside them - the hicolor/
+# adwaita theme trees are not traversed. /usr/share/icons is still worth listing
+# for icons dropped flat there, matching stock WM defaults.
+ensure_wm_search_path() {
+  # Returns: 0 = present, 1 = added, 2 = could not add (block missing/malformed)
+  local cfg="$1" key="$2" path="$3" rc
+  awk -v k="$key" -v p="$path" '
+    { status = 2 }
+    $0 ~ "^  " k " = \\(" { seen = 1; inb = 1 }
+    inb && index($0, "\"" p "\"") { found = 1 }
+    inb && $0 ~ /\);/ {
+      status = found ? 0 : (($0 ~ /^[[:space:]]*\);$/) ? 1 : 2)
+      exit
+    }
+    END { exit status }
+  ' "$cfg" 2>/dev/null
+  rc=$?
+  if [[ $rc -eq 0 ]]; then
+    return 0
+  elif [[ $rc -eq 2 ]]; then
+    return 2
+  fi
+  awk -v k="$key" -v p="$path" '
+    $0 ~ "^  " k " = \\(" { print; inb = 1; next }
+    inb && !done && /^[[:space:]]*\);$/ {
+      if (prev != "" && prev !~ /,$/) prev = prev ","
+      if (prev != "") print prev
+      print "    \"" p "\""
+      print "  );"
+      done = 1
+      inb = 0
+      next
+    }
+    inb && !done {
+      if (prev != "") print prev
+      prev = $0
+      next
+    }
+    { print }
+  ' "$cfg" > "$cfg.tmp"
+  if ! grep -q "^  $key = (" "$cfg.tmp"; then
+    rm -f "$cfg.tmp"
+    return 2
+  fi
+  cat "$cfg.tmp" > "$cfg"
+  rm -f "$cfg.tmp"
+  return 1
+}
+
+WM_CONFIG=~/GNUstep/Defaults/WindowMaker
+if [[ -f "$WM_CONFIG" ]]; then
+  info "Checking icon/pixmap search paths in $WM_CONFIG..."
+  wm_search_path_fixed=0
+  icon_paths=(
+    "$HOME/GNUstep/Library/Icons"
+    "$HOME/GNUstep/Library/WindowMaker/Pixmaps"
+    "$HOME/GNUstep/Library/WindowMaker/CachedPixmaps"
+    "/usr/share/WindowMaker/Icons"
+    "/usr/share/WindowMaker/Pixmaps"
+    "/usr/share/pixmaps"
+    "/usr/share/icons"
+  )
+  pixmap_paths=(
+    "$HOME/GNUstep/Library/WindowMaker/Pixmaps"
+    "$HOME/GNUstep/Library/WindowMaker/Backgrounds"
+    "$HOME/GNUstep/Library/WindowMaker/CachedPixmaps"
+    "/usr/share/WindowMaker/Pixmaps"
+    "/usr/share/WindowMaker/Backgrounds"
+    "/usr/share/pixmaps"
+    "/usr/share/icons"
+  )
+  for key in IconPath PixmapPath; do
+    if [[ "$key" = "IconPath" ]]; then
+      required_paths=("${icon_paths[@]}")
+    else
+      required_paths=("${pixmap_paths[@]}")
+    fi
+    for p in "${required_paths[@]}"; do
+      if ensure_wm_search_path "$WM_CONFIG" "$key" "$p"; then
+        sp_rc=0
+      else
+        sp_rc=$?
+      fi
+      case $sp_rc in
+        1) wm_search_path_fixed=1; warn "Added missing $key entry: $p" ;;
+        2) wm_search_path_fixed=1; warn "$key block missing/malformed in $WM_CONFIG; could not add: $p" ;;
+      esac
+    done
+  done
+  if [[ $wm_search_path_fixed -eq 0 ]]; then
+    log "Icon/pixmap search paths OK"
+  fi
+else
+  warn "WindowMaker config not found; skipping search path check"
+fi
+
+# ─── 13. VERIFY SCRIPTS ───
 info "Verifying scripts syntax..."
 SCRIPT_DIR=~/GNUstep/scripts
 script_errors=0

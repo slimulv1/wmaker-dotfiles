@@ -9,9 +9,11 @@
   PixmapPath = (
     "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
     "/home/magnus/GNUstep/Library/WindowMaker/Backgrounds",
+    "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/WindowMaker/Pixmaps",
     "/usr/share/WindowMaker/Backgrounds",
-    "/usr/share/pixmaps"
+    "/usr/share/pixmaps",
+    "/usr/share/icons"
   );
   MoveToWorkspace9Key = "Shift+Mod4+9";
   FTitleBack = (solid, "#404f43");
@@ -96,9 +98,11 @@
   IconPath = (
     "/home/magnus/GNUstep/Library/Icons",
     "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
+    "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/WindowMaker/Icons",
     "/usr/share/WindowMaker/Pixmaps",
-    "/usr/share/pixmaps"
+    "/usr/share/pixmaps",
+    "/usr/share/icons"
   );
   FocusWindowDownKey = "Mod4+Down";
   ModifierKey = Mod4;
