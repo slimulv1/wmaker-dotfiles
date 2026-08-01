@@ -50,3 +50,15 @@ XTerm*saveLines: 10000
 XTerm*charClass: 33:48,35:48,37:48,43:48,45-47:48,64:48,95:48,126:48
 XTerm*eightBitInput: false
 XTerm*vt100*geometry: 130x29
+
+! === Keyboard & Clipboard Fixes ===
+! BackSpace must send DEL (^?) to match stty erase=^?; default backarrowKey
+! sends backspace (^H) which the line discipline stores literally.
+XTerm*backarrowKey: false
+! Use CLIPBOARD (Ctrl+Shift+C/V) instead of PRIMARY-only selection.
+XTerm*selectToClipboard: true
+XTerm*VT100*translations: #override \
+    Ctrl<Key>V: insert-selection(CLIPBOARD) \n\
+    Ctrl<Key>C: copy-selection(CLIPBOARD) \n\
+    Ctrl Shift<Key>V: insert-selection(CLIPBOARD) \n\
+    Ctrl Shift<Key>C: copy-selection(CLIPBOARD)
