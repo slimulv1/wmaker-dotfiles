@@ -37,9 +37,13 @@ for ENTRY in "${KEYBINDS[@]}"; do
   ROFI_MENU+="${KEY}  →  ${DESC}\n"
 done
 
-SELECTED=$(echo -e "$ROFI_MENU" | rofi -dmenu -p "⌨ Keybinds" -markup-rows -theme-str 'window {width: 40%;} listview {lines: 20;}' -i)
+# NOTE: do NOT pass -markup-rows to rofi — several entries contain a literal
+# "<key>" placeholder (Mark Window etc.) which rofi would parse as Pango markup
+# (unknown tag), rendering those rows blank and breaking the exact match below.
+SELECTED=$(echo -e "$ROFI_MENU" | rofi -dmenu -p "⌨ Keybinds" -theme-str 'window {width: 40%;} listview {lines: 20;}' -i)
 
 if [ -n "$SELECTED" ]; then
+  matched=false
   for ENTRY in "${KEYBINDS[@]}"; do
     KEY="${ENTRY%%:*}"
     REST="${ENTRY#*:}"
@@ -47,10 +51,18 @@ if [ -n "$SELECTED" ]; then
     CMD="${REST##*:}"
     DISPLAY_LINE="${KEY}  →  ${DESC}"
     if [ "$SELECTED" = "$DISPLAY_LINE" ]; then
+      matched=true
       if [ -n "$CMD" ]; then
         eval "$CMD"
+      else
+        # Informational row (WM-native binding, no script bound): give
+        # feedback instead of silently doing nothing.
+        notify-send -u low "Keybinds" "$KEY — $DESC (handled by WindowMaker, no command)"
       fi
       break
     fi
   done
+  if ! $matched; then
+    notify-send -u low "Keybinds" "No matching keybind for: $SELECTED"
+  fi
 fi
