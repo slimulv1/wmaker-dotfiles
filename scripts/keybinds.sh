@@ -34,7 +34,8 @@ for ENTRY in "${KEYBINDS[@]}"; do
   KEY="${ENTRY%%:*}"
   REST="${ENTRY#*:}"
   DESC="${REST%:*}"
-  ROFI_MENU+="${KEY}  →  ${DESC}\n"
+  # Join with \n between entries (no trailing newline => no phantom empty row).
+  ROFI_MENU="${ROFI_MENU:+${ROFI_MENU}\n}${KEY}  →  ${DESC}"
 done
 
 # NOTE: do NOT pass -markup-rows to rofi — several entries contain a literal
@@ -62,7 +63,7 @@ if [ -n "$SELECTED" ]; then
       break
     fi
   done
-  if ! $matched; then
+  if [ "$matched" != true ]; then
     notify-send -u low "Keybinds" "No matching keybind for: $SELECTED"
   fi
 fi
