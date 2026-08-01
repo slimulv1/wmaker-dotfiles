@@ -6,6 +6,8 @@ Repo này gồm cấu hình WindowMaker, các dotfile cho một số ứng dụn
 script cài đặt tự động. Bạn **chỉ cần clone repo, cd vào, và chạy** `setup-gnustep.sh`
 — script tự cài packages, build WindowMaker từ git và deploy configs vào `~`.
 
+![WindowMaker desktop](screenshots/wmaker.png)
+
 ## Cài đặt nhanh
 
 ```bash
@@ -102,6 +104,7 @@ wmaker-dotfiles/
 ├── GNUstep/                  # cấu hình WindowMaker
 │   ├── Defaults/             #   WindowMaker, WMRootMenu, WPrefs, ...
 │   └── Library/WindowMaker/  #   autostart, styles, icons, themes
+├── screenshots/              # ảnh minh hoạ cho README
 └── scripts/                  # script phụ trợ (wallpaper, keybinds, wal, ...)
     └── wm-build-lib.sh       #   thư viện dùng chung cho build WindowMaker
 ```
