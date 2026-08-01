@@ -491,7 +491,25 @@ if [[ -n "${AUR_HELPER:-}" ]]; then
   fi
 fi
 
-# ─── 10. VERIFY WM CONFIG ───
+# ─── 10. LOCK SCREEN (BETTERLOCKSCREEN) ───
+# betterlockscreen (https://github.com/betterlockscreen/betterlockscreen) ships
+# in the AUR. keybinds.sh binds Mod4+Delete to `betterlockscreen -l blur`, so
+# it needs to be installed for the lock shortcut to work. Uses i3lock + feh.
+if [[ -n "${AUR_HELPER:-}" ]]; then
+  if check_installed betterlockscreen; then
+    log "betterlockscreen already installed"
+  else
+    warn "betterlockscreen (screen locker) not found"
+    info "Install betterlockscreen from AUR? (y/n)"
+    read -r yn || true
+    if [[ "${yn:-}" =~ ^[Yy]$ ]]; then
+      $AUR_HELPER -S --needed betterlockscreen
+      log "betterlockscreen installed (set wallpaper with: betterlockscreen -u <image>)"
+    fi
+  fi
+fi
+
+# ─── 11. VERIFY WM CONFIG ───
 info "Verifying WindowMaker config..."
 
 CONFIG_FILES=(
@@ -517,7 +535,7 @@ if $missing_config; then
   info "Some config files missing. Run WindowMaker and configure via WPrefs"
 fi
 
-# ─── 11. VERIFY SCRIPTS ───
+# ─── 12. VERIFY SCRIPTS ───
 info "Verifying scripts syntax..."
 SCRIPT_DIR=~/GNUstep/scripts
 script_errors=0
@@ -546,6 +564,7 @@ log "Core packages: ${#CORE_PKGS[@]} checked, ${#MISSING_CORE[@]} missing"
 log "WindowMaker: $wm_build_status"
 log "Dockapps: ${#DOCKAPPS_PKGS[@]} checked"
 log "Media/fetch: ffmpeg, chafa, anifetch-cli"
+log "Lock screen: betterlockscreen (AUR)"
 log "Cursor theme: bibata-cursor-theme ($CURSOR_THEME)"
 log "Deploy: $deploy_status"
 log "Scripts: $SCRIPT_DIR"

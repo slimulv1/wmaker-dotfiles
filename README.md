@@ -87,6 +87,7 @@ anifetch-cli            # AUR — animated terminal fetch (github.com/Notenlish/
 ### Khác
 - `light` — nhận sudoers rule `NOPASSWD` để điều chỉnh độ sáng
 - `python-pywal16` — dùng bởi wal/pywal cho wallpaper & theme
+- `betterlockscreen` (AUR) — lock screen, keybind `Mod4+Delete` (`betterlockscreen -l blur`)
 
 ## Cấu trúc repo
 
