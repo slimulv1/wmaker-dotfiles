@@ -1,0 +1,30 @@
+{
+  WindowTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  MenuTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  MenuTextFont = "CaskaydiaCove Nerd Font:pixelsize=12";
+  IconTitleFont = "CaskaydiaCove Nerd Font:pixelsize=9";
+  ClipTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  LargeDisplayFont = "CaskaydiaCove Nerd Font:pixelsize=24";
+  TitleJustify = left;
+  HighlightColor = "#121207";
+  HighlightTextColor = "#313b32";
+  ClipTitleColor = "#121207";
+  CClipTitleColor = gray20;
+  FTitleColor = "#121207";
+  PTitleColor = "#c3c3c1";
+  UTitleColor = "#c3c3c1";
+  FTitleBack = (solid, "#404f43");
+  PTitleBack = (solid, "#425046");
+  UTitleBack = (solid, "#425046");
+  ResizebarBack = (solid, "#425046");
+  MenuTitleColor = "#121207";
+  MenuTextColor = "#121207";
+  MenuDisabledColor = gray40;
+  MenuTitleBack = (solid, "#404f43");
+  MenuTextBack = (solid, "#425046");
+  IconBack = (solid, "#404f43");
+  IconTitleColor = "#313b32";
+  IconTitleBack = "#121207";
+  MenuStyle = flat;
+}
+ 

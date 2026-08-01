@@ -1,0 +1,56 @@
+#!/usr/bin/bash
+
+KEYBINDS=(
+  "Mod4+Return:Terminal (kitty):kitty"
+  "Mod4+r:Rofi Launcher:rofi -show drun"
+  "Mod4+w:Change Wallpaper:/home/magnus/GNUstep/scripts/wallpaper.sh"
+  "Mod4+f:File Browser:rofi -show filebrowser"
+  "Mod4+Tab:Window Switcher:rofi -show window"
+  "Mod4+Delete:Lock Screen:betterlockscreen -l blur"
+  "Print:Screenshot:/home/magnus/GNUstep/scripts/screenshot.sh"
+  "Mod4+Q:Close Window:"
+  "Mod4+Shift+Up:Shade Window:"
+  "Mod4+Left/Right/Up/Down:Focus Window Direction:"
+  "Mod4+m <key>:Mark Window:"
+  "Mod4+j <key>:Jump to Marked Window:"
+  "Mod4+k <key>:Bring Marked Window:"
+  "Mod4+u <key>:Unset Window Mark:"
+  "Mod4+x <key>:Swap with Marked Window:"
+  "Mod4+1-0:Switch Workspace:"
+  "Shift+Mod4+1-0:Move to Workspace:"
+  "Mod4+Slash:Show Keybinds:"
+  "XF86AudioPlay:Play/Pause:/home/magnus/GNUstep/scripts/controls.sh play_pause"
+  "XF86AudioNext:Next Track:/home/magnus/GNUstep/scripts/controls.sh next_track"
+  "XF86AudioPrev:Prev Track:/home/magnus/GNUstep/scripts/controls.sh prev_track"
+  "XF86AudioRaiseVolume:Volume Up:/home/magnus/GNUstep/scripts/controls.sh volume_up"
+  "XF86AudioLowerVolume:Volume Down:/home/magnus/GNUstep/scripts/controls.sh volume_down"
+  "XF86AudioMute:Mute:/home/magnus/GNUstep/scripts/controls.sh volume_mute"
+  "XF86MonBrightnessUp:Brightness Up:/home/magnus/GNUstep/scripts/controls.sh brightness_up"
+  "XF86MonBrightnessDown:Brightness Down:/home/magnus/GNUstep/scripts/controls.sh brightness_down"
+)
+
+ROFI_MENU=""
+for ENTRY in "${KEYBINDS[@]}"; do
+  KEY="${ENTRY%%:*}"
+  REST="${ENTRY#*:}"
+  DESC="${REST%:*}"
+  ROFI_MENU+="${KEY}  →  ${DESC}\n"
+done
+
+SELECTED=$(echo -e "$ROFI_MENU" | rofi -dmenu -p "⌨ Keybinds" -markup-rows -theme-str 'window {width: 40%;} listview {lines: 20;}' -i)
+
+if [ -n "$SELECTED" ]; then
+  for ENTRY in "${KEYBINDS[@]}"; do
+    KEY="${ENTRY%%:*}"
+    REST="${ENTRY#*:}"
+    DESC="${REST%:*}"
+    CMD="${REST##*:}"
+    DISPLAY_LINE="${KEY}  →  ${DESC}"
+    if [ "$SELECTED" = "$DISPLAY_LINE" ]; then
+      if [ -n "$CMD" ]; then
+        eval "$CMD"
+      fi
+      break
+    fi
+  done
+fi

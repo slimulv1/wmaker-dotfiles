@@ -1,0 +1,203 @@
+(
+  "Cirno wmaker",
+  (
+    Applications,
+    (Terminals, (xterm, SHORTCUT, "Mod4+Return", EXEC, xterm)),
+    (
+      Internet,
+      (Equibop, SHORTCUT, "Mod4+d", EXEC, equibop),
+      ("Brave origin", SHORTCUT, "Mod4+b", EXEC, "brave-origin")
+    ),
+    (
+      Gaming,
+      (Steam, SHORTCUT, "Mod4+g", EXEC, steam),
+      ("Proton Plus", SHORTCUT, "Mod4+p", EXEC, protonplus),
+      ("Amethyst Mod Manager", EXEC, "amethyst-mod-manager"),
+      ("Proton Tricks", EXEC, protontricks)
+    ),
+    ("File Managers", (Thunar, SHORTCUT, "Mod4+e", EXEC, thunar)),
+    (Graphics, ("ImageMagick Display", EXEC, display)),
+    (Editors, (VIM, EXEC, "xterm -e vim"), (Nano, EXEC, "xterm -e nano")),
+    (
+      Development,
+      (VScode, SHORTCUT, "Mod4+c", EXEC, code),
+      (OpenCode, SHORTCUT, "Mod4+a", EXEC, "kitty -e opencode")
+    ),
+    (
+      "Window Maker",
+      (Net, EXEC, "wmnet -d 100000 -Weth0"),
+      ("Net Load", EXEC, wmnetload),
+      (Dots, EXEC, wmdots),
+      (Matrix, EXEC, wmMatrix),
+      ("Interface Info", EXEC, wmifinfo),
+      (Mixer, EXEC, wmmixer),
+      ("CPU Load", EXEC, wmcpuload),
+      ("Memory Load", EXEC, wmmemload),
+      ("Memory Free", EXEC, wmmemfree),
+      ("Clock Mon", EXEC, wmclockmon),
+      (Time, EXEC, wmtime),
+      ("Time & Date", EXEC, wmclock),
+      ("System Monitor", EXEC, wmmon),
+      ("System Tray", EXEC, wmsystemtray),
+      (Interfaces, EXEC, wmifs),
+      (Button, EXEC, wmbutton),
+      (Magnify, EXEC, wmagnify)
+    ),
+    (Sound, ("ALSA mixer", EXEC, "xterm -e alsamixer")),
+    (
+      Utilities,
+      (OpenRGB, SHORTCUT, "Mod4+o", EXEC, openrgb),
+      (
+        Keybinds,
+        SHORTCUT,
+        "Mod4+slash",
+        EXEC,
+        "/home/magnus/GNUstep/scripts/keybinds.sh"
+      ),
+      ("LianLi for Linux", SHORTCUT, "Mod4+l", EXEC, "lianli-gui")
+    ),
+    (System, (dgop, EXEC, "xterm -e dgop")),
+    (
+      "P2P Network",
+      (ftp, EXEC, "xterm -e ftp"),
+      (sftp, EXEC, "xterm -e sftp")
+    )
+  ),
+  (Run..., EXEC, "%A(Run, Type command:)"),
+  (
+    Appearance,
+    (
+      Themes,
+      OPEN_MENU,
+      "-noext /usr/share/WindowMaker/Themes $HOME/GNUstep/Library/WindowMaker/Themes WITH setstyle"
+    ),
+    (
+      Styles,
+      OPEN_MENU,
+      "-noext /usr/share/WindowMaker/Styles $HOME/GNUstep/Library/WindowMaker/Styles WITH setstyle"
+    ),
+    (
+      "Icon Sets",
+      OPEN_MENU,
+      "-noext /usr/share/WindowMaker/IconSets $HOME/GNUstep/Library/WindowMaker/IconSets WITH seticons"
+    ),
+    (
+      Background,
+      (
+        Solid,
+        (
+          Black,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"black\")'"
+        ),
+        (
+          Blue,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"#505075\")'"
+        ),
+        (
+          Indigo,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"#243e6c\")'"
+        ),
+        (
+          Bluemarine,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"#243e6c\")'"
+        ),
+        (
+          Purple,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"#554466\")'"
+        ),
+        (
+          Wheat,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"wheat4\")'"
+        ),
+        (
+          "Dark Gray",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"#333340\")'"
+        ),
+        (
+          Wine,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(solid, \"#400020\")'"
+        )
+      ),
+      (
+        Gradient,
+        (
+          Sunset,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(mvgradient, deepskyblue4, black, deepskyblue4, tomato4)'"
+        ),
+        (
+          Sky,
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"blue4\", \"white\")'"
+        ),
+        (
+          "Blue Shades",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"#7080a5\", \"#101020\")'"
+        ),
+        (
+          "Indigo Shades",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"#746ebc\", \"#242e4c\")'"
+        ),
+        (
+          "Purple Shades",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"#654c66\", \"#151426\")'"
+        ),
+        (
+          "Wheat Shades",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"#a09060\", \"#302010\")'"
+        ),
+        (
+          "Grey Shades",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"#636380\", \"#131318\")'"
+        ),
+        (
+          "Wine Shades",
+          EXEC,
+          "wdwrite WindowMaker WorkspaceBack '(vgradient, \"#600040\", \"#180010\")'"
+        )
+      ),
+      (
+        Images,
+        OPEN_MENU,
+        "-noext $HOME/GNUstep/Library/WindowMaker/Backgrounds WITH wmsetbg -u -t"
+      )
+    ),
+    (
+      "Save Theme",
+      EXEC,
+      "getstyle -p \"%a(Theme name, Name to save theme as)\""
+    ),
+    (
+      "Save IconSet",
+      SHEXEC,
+      "geticonset $HOME/GNUstep/Library/WindowMaker/IconSets/\"%a(IconSet name,Name to save icon set as)\""
+    )
+  ),
+  (Workspaces, WORKSPACE_MENU),
+  (
+    Workspace,
+    ("Hide Others", HIDE_OTHERS),
+    ("Show All", SHOW_ALL),
+    ("Arrange Icons", ARRANGE_ICONS),
+    (Refresh, REFRESH),
+    ("Save Session", SAVE_SESSION),
+    ("Clear Session", CLEAR_SESSION)
+  ),
+  ("Configure Window Maker", EXEC, WPrefs),
+  ("Info Panel", INFO_PANEL),
+  ("Restart Window Maker", RESTART),
+  ("Exit Window Maker", EXIT)
+)

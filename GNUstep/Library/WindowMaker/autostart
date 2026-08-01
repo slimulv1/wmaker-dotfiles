@@ -1,0 +1,36 @@
+#!/bin/sh
+export PATH="$HOME/GNUstep/scripts:$HOME/.local/bin:$PATH"
+#
+# Place applications to be executed when WindowMaker is started here.
+# This should only be used for non-X applications or applications that
+# do not support session management. Other applications should be restarted
+# by the WindowMaker session restoring mechanism. For that, you should
+# either set SaveSessionOnExit=YES or select "Save Session" in the Workspace
+# submenu of the root menu when all applications you want started are
+# running.
+#
+# WindowMaker will wait until this script finishes, so if you run any
+# commands that take long to execute (like a xterm), put a ``&'' in the
+# end of the command line.
+#
+# This file must be executable.
+#
+sxhkd &
+fcitx5 &
+picom &
+blueman-applet &
+[ -f "$HOME/.cache/wal/colors.sh" ] && . "$HOME/.cache/wal/colors.sh" && wmsetbg -u -a "$wallpaper" -b "${background#\#}" 2>/dev/null &
+$HOME/GNUstep/scripts/fehbg.sh &
+$HOME/GNUstep/scripts/conkywal.sh
+$HOME/GNUstep/scripts/kittywal.sh
+$HOME/GNUstep/scripts/xtermwal.sh
+xset +fp /usr/share/fonts/misc
+$HOME/GNUstep/scripts/set-icon-theme.sh
+[ -f "$HOME/.cache/wmaker-build/.git/HEAD" ] && $HOME/GNUstep/scripts/check-wmaker-update.sh &
+nm-applet &
+dunst &
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+$HOME/GNUstep/scripts/Cachy-Update-Checker &
+xset m 20/10 4
+
+xset dpms 500

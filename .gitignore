@@ -1,0 +1,12 @@
+# Machine-specific / session state
+.GNUstep/Defaults/WMState
+*.ulBLtx
+.wmaker-last-commit
+CachedPixmaps/
+
+# Wallpapers / large binaries not needed in the repo
+GNUstep/Library/WindowMaker/Backgrounds/
+
+# Editor cruft
+*~
+*.swp

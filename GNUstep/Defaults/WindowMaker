@@ -1,0 +1,119 @@
+{
+  FTitleColor = "#121207";
+  DontLinkWorkspaces = NO;
+  FrameBorderColor = "#1a1b26";
+  MenuDisabledColor = gray40;
+  KeychainCancelKey = Escape;
+  IconTitleBack = "#121207";
+  HotCornerEdge = 2;
+  PixmapPath = (
+    "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
+    "/home/magnus/GNUstep/Library/WindowMaker/Backgrounds",
+    "/usr/share/WindowMaker/Pixmaps",
+    "/usr/share/WindowMaker/Backgrounds",
+    "/usr/share/pixmaps"
+  );
+  MoveToWorkspace9Key = "Shift+Mod4+9";
+  FTitleBack = (solid, "#404f43");
+  ClipTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  MaximizeKey = "Mod4+S";
+  IconTitleFont = "CaskaydiaCove Nerd Font:pixelsize=9";
+  MoveToWorkspace7Key = "Shift+Mod4+7";
+  LargeDisplayFont = "CaskaydiaCove Nerd Font:pixelsize=24";
+  KeepDockOnPrimaryHead = YES;
+  FocusWindowLeftKey = "Mod4+Left";
+  CycleAllWorkspaces = YES;
+  CenterKey = None;
+  MoveDisplay = corner;
+  IconTitleColor = "#313b32";
+  MoveToWorkspace2Key = "Shift+Mod4+2";
+  MenuTitleColor = "#121207";
+  MarkUnsetKey = "Mod4+u";
+  MenuTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  HotCorners = NO;
+  MoveTo6to12Head = None;
+  SmoothWorkspaceBack = YES;
+  DbClickFullScreen = NO;
+  NoWindowOverDock = YES;
+  WorkspaceBack = (mpixmap, "/home/magnus/Pictures/Wallpapers/gruvbox.jpg", 121207);
+  HighlightTextColor = "#313b32";
+  EnforceIconMargin = YES;
+  HelpBalloons = YES;
+  AutoArrangeIcons = YES;
+  ClipTitleColor = "#121207";
+  AppIconBalloons = YES;
+  MoveTo12to6Head = None;
+  HotCornerActions = (None, None, None, None);
+  FrameFocusedBorderColor = "#1a1b26";
+  WindowTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  MoveToWorkspace8Key = "Shift+Mod4+8";
+  Terminal = kitty;
+  Workspace8Key = "Mod4+8";
+  Workspace9Key = "Mod4+9";
+  ResizebarBack = (solid, "#425046");
+  MoveToWorkspace6Key = "Shift+Mod4+6";
+  Workspace4Key = "Mod4+4";
+  MouseWheelFocus = NO;
+  Workspace5Key = "Mod4+5";
+  KbdModeLock = NO;
+  Workspace6Key = "Mod4+6";
+  Workspace7Key = "Mod4+7";
+  HotplugMonitor = YES;
+  CloseRootMenuByLeftOrRightMouseClick = NO;
+  Workspace1Key = "Mod4+1";
+  Workspace2Key = "Mod4+2";
+  Workspace3Key = "Mod4+3";
+  MoveToWorkspace1Key = "Shift+Mod4+1";
+  FrameSelectedBorderColor = "#cc575d";
+  MiniaturizeKey = "Mod4+Z";
+  ToggleKbdModeKey = None;
+  MiniwindowTitleBalloons = YES;
+  ShadeKey = "Mod4+Shift+Up";
+  MenuTextBack = (solid, "#425046");
+  WindowPlacement = center;
+  RaiseAppIconsWhenBouncing = YES;
+  HotCornerDelay = 250;
+  CycleWorkspaces = YES;
+  TitleJustify = left;
+  MenuTextColor = "#121207";
+  SingleClickLaunch = YES;
+  IconBack = (solid, "#404f43");
+  AntialiasedText = YES;
+  MoveToWorkspace5Key = "Shift+Mod4+5";
+  MarkSwapKey = "Mod4+x";
+  MenuTextFont = "CaskaydiaCove Nerd Font:pixelsize=12";
+  AdvanceToNewWorkspace = YES;
+  MenuTitleBack = (solid, "#404f43");
+  DisableMiniwindows = YES;
+  MarkBringKey = "Mod4+k";
+  CloseKey = "Mod4+Q";
+  HighlightColor = "#121207";
+  FocusMode = sloppy;
+  FocusWindowUpKey = "Mod4+Up";
+  MoveToWorkspace3Key = "Shift+Mod4+3";
+  CClipTitleColor = gray20;
+  MenuStyle = flat;
+  IconPath = (
+    "/home/magnus/GNUstep/Library/Icons",
+    "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
+    "/usr/share/WindowMaker/Icons",
+    "/usr/share/WindowMaker/Pixmaps",
+    "/usr/share/pixmaps"
+  );
+  FocusWindowDownKey = "Mod4+Down";
+  ModifierKey = Mod4;
+  MarkSetKey = "Mod4+m";
+  PTitleBack = (solid, "#425046");
+  SaveSessionOnExit = YES;
+  UTitleColor = "#c3c3c1";
+  ViKeyMenus = YES;
+  UTitleBack = (solid, "#425046");
+  CirculateRaise = YES;
+  PTitleColor = "#c3c3c1";
+  ResizeDisplay = corner;
+  WindowListAppIcons = YES;
+  MarkJumpKey = "Mod4+j";
+  KeychainTimeoutDelay = 1000;
+  MoveToWorkspace4Key = "Shift+Mod4+4";
+  FocusWindowRightKey = "Mod4+Right";
+}

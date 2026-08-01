@@ -1,0 +1,52 @@
+! Tokyo Night Theme cho Xterm
+! File: ~/.Xresources
+! Nguon: folke/tokyonight.nvim extras
+
+! === General ===
+XTerm*foreground: #a9b1d6
+XTerm*background: #1a1b26
+XTerm*cursorColor: #a9b1d6
+XTerm*borderColor: #1a1b26
+
+! === Black ===
+XTerm*color0:  #15161e
+XTerm*color8:  #414868
+
+! === Red ===
+XTerm*color1:  #f7768e
+XTerm*color9:  #f7768e
+
+! === Green ===
+XTerm*color2:  #9ece6a
+XTerm*color10: #9ece6a
+
+! === Yellow ===
+XTerm*color3:  #e0af68
+XTerm*color11: #e0af68
+
+! === Blue ===
+XTerm*color4:  #7aa2f7
+XTerm*color12: #7aa2f7
+
+! === Magenta ===
+XTerm*color5:  #bb9af7
+XTerm*color13: #bb9af7
+
+! === Cyan ===
+XTerm*color6:  #7dcfff
+XTerm*color14: #7dcfff
+
+! === White ===
+XTerm*color7:  #c0caf5
+XTerm*color15: #c0caf5
+
+! === Xterm Settings ===
+XTerm*termName: xterm-256color
+XTerm*faceName: CaskaydiaCove Nerd Font
+XTerm*faceSize: 13
+XTerm*loginShell: true
+XTerm*vt100*geometry: 90x34
+XTerm*saveLines: 10000
+XTerm*charClass: 33:48,35:48,37:48,43:48,45-47:48,64:48,95:48,126:48
+XTerm*eightBitInput: false
+XTerm*vt100*geometry: 130x29

@@ -1,0 +1,52 @@
+#!/bin/bash
+
+name="arch-update"
+statedir="${XDG_STATE_HOME:-${HOME}/.local/state}/${name}"
+check_interval=3600
+tray_icon_style="blue"
+lockfile="/tmp/cachy-update-checker.lock"
+
+cleanup() {
+    rm -f "$lockfile"
+}
+trap cleanup EXIT
+
+exec 9>"$lockfile"
+if ! flock -n 9; then
+    exit 0
+fi
+
+mkdir -p "${statedir}"
+
+if ! pgrep -f "${name}/tray.py" > /dev/null 2>&1; then
+    arch-update --tray 2>/dev/null &
+    sleep 3
+fi
+
+while true; do
+    tmpdir=$(mktemp -d "/tmp/cachy-check-XXXXX")
+    CHECKUPDATES_DB="${tmpdir}" checkupdates > "${statedir}/last_updates_check_packages" 2>/dev/null
+    sed -i '/^\s*$/d' "${statedir}/last_updates_check_packages"
+    count=$(wc -l < "${statedir}/last_updates_check_packages" 2>/dev/null || echo 0)
+    rm -rf "${tmpdir}"
+
+    if [ "$count" -gt 0 ]; then
+        cp "${statedir}/last_updates_check_packages" "${statedir}/last_updates_check"
+        echo "cachy-update_updates-available-${tray_icon_style}" > "${statedir}/tray_icon"
+        zenity --question \
+            --title="CachyOS Updates" \
+            --text="<span size=\"large\"><b>$count updates available</b></span>\n\nDo you want to update your system now?" \
+            --ok-label="Update" \
+            --cancel-label="Later" \
+            --width=300 2>/dev/null
+        if [ $? -eq 0 ]; then
+            rofi-sensible-terminal -e "bash -c 'sudo pacman -Syu; echo; echo \"--- Press Enter to close ---\"; read'"
+            continue
+        fi
+    else
+        echo "cachy-update-${tray_icon_style}" > "${statedir}/tray_icon"
+        > "${statedir}/last_updates_check"
+    fi
+
+    sleep "$check_interval"
+done
