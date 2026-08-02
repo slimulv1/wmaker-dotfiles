@@ -61,7 +61,12 @@ wmclock wmcore wmnet wmnetload wmshutdown wmsystemtray
 ```
 wmbutton wmdots wmifs wmifinfo wmmemload wmmixer wmcpuload wmmemfree
 wmclockmon wmtime wmmon wmagnify
+libdockapp
 ```
+
+### wmcirno (source build)
+Animated Cirno dockapp, built from git (https://github.com/slimulv1/wmcirno) —
+install into `~/.local/bin`. Requires `libdockapp` (AUR) + X dev libs.
 
 ### Icon theme (AUR)
 ```

@@ -9,10 +9,10 @@
   PixmapPath = (
     "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
     "/home/magnus/GNUstep/Library/WindowMaker/Backgrounds",
-    "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/WindowMaker/Pixmaps",
     "/usr/share/WindowMaker/Backgrounds",
     "/usr/share/pixmaps",
+    "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/icons"
   );
   MoveToWorkspace9Key = "Shift+Mod4+9";
@@ -36,20 +36,21 @@
   MoveTo6to12Head = None;
   SmoothWorkspaceBack = YES;
   DbClickFullScreen = NO;
+  IconPosition = brv;
   NoWindowOverDock = YES;
   WorkspaceBack = (mpixmap, "/home/magnus/Pictures/Wallpapers/gruvbox.jpg", 121207);
   HighlightTextColor = "#313b32";
   EnforceIconMargin = YES;
   HelpBalloons = YES;
   AutoArrangeIcons = YES;
-  ClipTitleColor = "#121207";
   AppIconBalloons = YES;
+  ClipTitleColor = "#121207";
   MoveTo12to6Head = None;
   HotCornerActions = (None, None, None, None);
   FrameFocusedBorderColor = "#1a1b26";
   WindowTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
   MoveToWorkspace8Key = "Shift+Mod4+8";
-  Terminal = kitty;
+  Terminal = xterm;
   Workspace8Key = "Mod4+8";
   Workspace9Key = "Mod4+9";
   ResizebarBack = (solid, "#425046");
@@ -72,13 +73,13 @@
   MiniwindowTitleBalloons = YES;
   ShadeKey = "Mod4+Shift+Up";
   MenuTextBack = (solid, "#425046");
-  WindowPlacement = center;
   RaiseAppIconsWhenBouncing = YES;
+  WindowPlacement = center;
   HotCornerDelay = 250;
   CycleWorkspaces = YES;
   TitleJustify = left;
-  MenuTextColor = "#121207";
   SingleClickLaunch = YES;
+  MenuTextColor = "#121207";
   IconBack = (solid, "#404f43");
   AntialiasedText = YES;
   MoveToWorkspace5Key = "Shift+Mod4+5";
@@ -98,10 +99,10 @@
   IconPath = (
     "/home/magnus/GNUstep/Library/Icons",
     "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
-    "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/WindowMaker/Icons",
     "/usr/share/WindowMaker/Pixmaps",
     "/usr/share/pixmaps",
+    "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/icons"
   );
   FocusWindowDownKey = "Mod4+Down";

@@ -314,6 +314,7 @@ DOCKAPPS_PKGS=(
 DOCKAPPS_AUR=(
   wmbutton wmdots wmifs wmifinfo wmmemload
   wmmixer wmcpuload wmmemfree wmclockmon wmtime wmmon wmagnify
+  libdockapp
 )
 
 MISSING_DOCKAPPS=()
@@ -344,6 +345,40 @@ if [[ -n "${AUR_HELPER:-}" ]]; then
     if [[ "${yn:-}" =~ ^[Yy]$ ]]; then
       $AUR_HELPER -S --needed "${MISSING_DOCKAPPS_AUR[@]}"
       log "AUR dockapps installed"
+    fi
+  fi
+fi
+
+# ─── 3b. WMCIRNO (SOURCE BUILD) ───
+# wmcirno (https://github.com/slimulv1/wmcirno) is an animated Cirno dockapp
+# built from source — it is not in the repos/AUR. Requires libdockapp (in
+# DOCKAPPS_AUR above) plus the X dev libs (already present from the wmaker
+# build). Installs a single binary to ~/.local/bin (in PATH via profile.d).
+WMCIRNO_REPO_URL="https://github.com/slimulv1/wmcirno.git"
+WMCIRNO_BUILD_DIR="$HOME/.cache/wmcirno-build"
+WMCIRNO_BIN="$HOME/.local/bin/wmcirno"
+
+if [[ -x "$WMCIRNO_BIN" ]]; then
+  log "wmcirno already installed"
+else
+  info "wmcirno (animated Cirno dockapp) not found at $WMCIRNO_BIN"
+  info "Build and install wmcirno from git? (y/n)"
+  read -r yn || true
+  if [[ "${yn:-}" =~ ^[Yy]$ ]]; then
+    if [[ ! -d "$WMCIRNO_BUILD_DIR/.git" ]]; then
+      info "Cloning wmcirno source into $WMCIRNO_BUILD_DIR ..."
+      if ! git clone --quiet "$WMCIRNO_REPO_URL" "$WMCIRNO_BUILD_DIR"; then
+        err "Failed to clone wmcirno source"
+      fi
+    else
+      git -C "$WMCIRNO_BUILD_DIR" pull --ff-only --quiet || true
+    fi
+    if [[ -d "$WMCIRNO_BUILD_DIR/.git" ]] \
+       && ( cd "$WMCIRNO_BUILD_DIR" && make ); then
+      install -Dm755 "$WMCIRNO_BUILD_DIR/wmcirno" "$WMCIRNO_BIN"
+      log "wmcirno installed to $WMCIRNO_BIN"
+    else
+      err "wmcirno build failed"
     fi
   fi
 fi
