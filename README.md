@@ -67,6 +67,16 @@ snixembed   # proxy SNI → XEmbed, để app SNI-only (Equibop, Discord) hiện
 Cả hai được khởi động trong `autostart` (snixembed chạy trước các app SNI để chúng
 phát hiện watcher và dùng đường SNI).
 
+### snixembed (patched source build)
+snixembed 0.3.3 ở pacman có 2 bug khiến icon SNI (Equibop/Discord) hiện **quá to,
+đầy cả 24px slot** so với các icon GTK (~14-16px):
+1. Vòng lặp ARGB→RGBA chạy `i += 3` thay vì `i += 4` — hỏng alpha, glyph thành blob đặc.
+2. `scale_pixbuf()` kéo giãn icon lấp kín slot, không padding.
+
+Setup script build bản đã vá từ git (https://github.com/bbqsrc/snixembed) và cài vào
+`~/.local/bin` (đứng trước `/usr/bin` trong PATH), nên binary patched luôn được dùng.
+
+
 ### Dockapps (AUR)
 ```
 wmbutton wmdots wmifs wmifinfo wmmemload wmmixer wmcpuload wmmemfree

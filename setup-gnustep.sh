@@ -408,6 +408,99 @@ else
   fi
 fi
 
+# ─── 3c. SNIXEMBED (PATCHED SOURCE BUILD) ───
+# The pacman snixembed (0.3.3) has two rendering bugs that make SNI-only apps
+# like Equibop/Discord display as oversized full-bleed blobs in wmsystemtray:
+#   1. ARGB→RGBA conversion walks 3 bytes/step instead of 4, corrupting alpha.
+#   2. scale_pixbuf() stretches the icon to fill the whole 24px slot with no
+#      padding, so it dwarfs the ~14-16px glyphs drawn by GTK tray clients.
+# We build the fixed version from git and install to ~/.local/bin (earlier in
+# PATH than /usr/bin), so the patched binary always wins.
+SNIXEMBED_REPO_URL="https://github.com/bbqsrc/snixembed.git"
+SNIXEMBED_BUILD_DIR="$HOME/.cache/snixembed-build"
+SNIXEMBED_BIN="$HOME/.local/bin/snixembed"
+SNIXEMBED_PATCH="$SNIXEMBED_BUILD_DIR/snixembed-tray.patch"
+
+if [[ -x "$SNIXEMBED_BIN" ]]; then
+  log "snixembed (patched) already installed"
+else
+  info "snixembed patched build not found at $SNIXEMBED_BIN"
+  info "The pacman snixembed renders tray icons oversized (Equibop bug)."
+  info "Build and install the patched snixembed from git? (y/n)"
+  read -r yn || true
+  if [[ "${yn:-}" =~ ^[Yy]$ ]]; then
+    for builddep in vala libdbusmenu-gtk3 gtk3; do
+      check_installed "$builddep" || { err "missing build dep: $builddep (sudo pacman -S $builddep)"; break; }
+    done
+    if [[ ! -d "$SNIXEMBED_BUILD_DIR/.git" ]]; then
+      info "Cloning snixembed source into $SNIXEMBED_BUILD_DIR ..."
+      if ! git clone --quiet "$SNIXEMBED_REPO_URL" "$SNIXEMBED_BUILD_DIR"; then
+        err "Failed to clone snixembed source"
+      fi
+    else
+      git -C "$SNIXEMBED_BUILD_DIR" pull --ff-only --quiet || true
+    fi
+    cat > "$SNIXEMBED_PATCH" <<'SNIX_PATCH'
+--- a/src/proxyicon.vala
++++ b/src/proxyicon.vala
+@@ -134,7 +134,7 @@ class ProxyIcon : Object {
+         uint8[] data = new uint8[ pixmap.width * pixmap.height * 4 ];
+ 
+         // Convert from ARGB to RGBA
+-        for (int i = 0; i < data.length; i += 3) {
++        for (int i = 0; i < data.length; i += 4) {
+             data[i] = pixmap.data[i + 1];
+             data[i + 1] = pixmap.data[i + 2];
+             data[i + 2] = pixmap.data[i + 3];
+@@ -148,13 +148,30 @@ class ProxyIcon : Object {
+     Gdk.Pixbuf? scale_pixbuf(Gdk.Pixbuf pixbuf) {
+         if (pixbuf == null || icon.get_size() <= 0) return pixbuf;
+         if (pixbuf.get_height() == 0 || pixbuf.get_width() == 0) return null;
+-        if (pixbuf.get_height() == icon.get_size()) return pixbuf;
+ 
+-        // read the image height and use it to calculate the width
+-        var height = icon.get_size();
+-        var width = pixbuf.get_width() * height / pixbuf.get_height();
+-
+-        return pixbuf.scale_simple(width, height, Gdk.InterpType.BILINEAR);
++        var slot = icon.get_size();
++        // Render SNI icons at a uniform content size with transparent padding
++        // so they match the visual footprint of direct GTK XEmbed tray icons
++        // (which draw ~14-16px glyphs inside their 24px slot).
++        var content = slot >= 24 ? 16 : (slot * 2 / 3);
++        var w = pixbuf.get_width();
++        var h = pixbuf.get_height();
++        var scale = (double)content / (w > h ? w : h);
++        var new_w = (int)(w * scale);
++        var new_h = (int)(h * scale);
++        if (new_w <= 0 || new_h <= 0) return pixbuf;
++        if (new_w == w && new_h == h) return pixbuf;
++
++        var scaled = pixbuf.scale_simple(new_w, new_h, Gdk.InterpType.BILINEAR);
++
++        // Center the scaled icon on a transparent slot-sized canvas.
++        var canvas = new Gdk.Pixbuf(Gdk.Colorspace.RGB, true, 8, slot, slot);
++        canvas.fill(0);
++        var ox = (slot - new_w) / 2;
++        var oy = (slot - new_h) / 2;
++        scaled.composite(canvas, ox, oy, new_w, new_h, ox, oy,
++                1.0, 1.0, Gdk.InterpType.BILINEAR, 255);
++        return canvas;
+     }
+SNIX_PATCH
+    if ( cd "$SNIXEMBED_BUILD_DIR" \
+         && git apply --check "$SNIXEMBED_PATCH" \
+        && git apply "$SNIXEMBED_PATCH" \
+        && make ); then
+      install -Dm755 "$SNIXEMBED_BUILD_DIR/snixembed" "$SNIXEMBED_BIN"
+      log "snixembed (patched) installed to $SNIXEMBED_BIN"
+      info "Restart tray apps (kill snixembed; equibop will re-register)"
+    else
+      err "snixembed patched build failed"
+    fi
+  fi
+fi
+
 # ─── 4. ICON THEME ───
 if ! ls /usr/share/icons/kora-pgrey* &>/dev/null 2>&1 \
    && ! ls ~/.local/share/icons/kora* &>/dev/null 2>&1; then
@@ -723,7 +816,7 @@ echo ""
 log "Core packages: ${#CORE_PKGS[@]} checked, ${#MISSING_CORE[@]} missing"
 log "WindowMaker: $wm_build_status"
 log "Dockapps: ${#DOCKAPPS_PKGS[@]} checked"
-log "Tray helpers: pasystray, snixembed"
+log "Tray helpers: pasystray, snixembed (patched)"
 log "Media/fetch: ffmpeg, chafa, anifetch-cli"
 log "Lock screen: betterlockscreen (AUR)"
 log "Cursor theme: bibata-cursor-theme ($CURSOR_THEME)"
