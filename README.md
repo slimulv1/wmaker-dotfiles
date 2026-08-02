@@ -57,6 +57,16 @@ libxinerama libxmu libxpm libxrandr pango xorg-xset
 wmclock wmcore wmnet wmnetload wmshutdown wmsystemtray
 ```
 
+### System tray helpers (official repo)
+`wmsystemtray` chỉ nhận icon qua giao thức **XEmbed** — không hỗ trợ
+StatusNotifierItem (SNI/AppIndicator). Hai helper cần cài thêm:
+```
+pasystray   # icon loa (volume) cho tray — native libpulse, GTK3 StatusIcon → XEmbed
+snixembed   # proxy SNI → XEmbed, để app SNI-only (Equibop, Discord) hiện trong tray
+```
+Cả hai được khởi động trong `autostart` (snixembed chạy trước các app SNI để chúng
+phát hiện watcher và dùng đường SNI).
+
 ### Dockapps (AUR)
 ```
 wmbutton wmdots wmifs wmifinfo wmmemload wmmixer wmcpuload wmmemfree

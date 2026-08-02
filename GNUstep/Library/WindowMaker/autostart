@@ -19,6 +19,8 @@ sxhkd &
 fcitx5 &
 picom &
 blueman-applet &
+snixembed --fork &
+pasystray &
 [ -f "$HOME/.cache/wal/colors.sh" ] && . "$HOME/.cache/wal/colors.sh" && wmsetbg -u -a "$wallpaper" -b "${background#\#}" 2>/dev/null &
 $HOME/GNUstep/scripts/fehbg.sh &
 $HOME/GNUstep/scripts/conkywal.sh

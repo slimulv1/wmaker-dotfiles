@@ -310,6 +310,13 @@ fi
 DOCKAPPS_PKGS=(
   wmclock wmcore wmnet wmnetload wmshutdown wmsystemtray
 )
+# System tray helpers (official repo): pasystray = speaker volume tray icon
+# (native libpulse → XEmbed), snixembed = StatusNotifierItem → XEmbed proxy so
+# SNI-only apps (Equibop, Discord) appear in wmsystemtray.
+TRAY_PKGS=(
+  pasystray
+  snixembed
+)
 
 DOCKAPPS_AUR=(
   wmbutton wmdots wmifs wmifinfo wmmemload
@@ -346,6 +353,24 @@ if [[ -n "${AUR_HELPER:-}" ]]; then
       $AUR_HELPER -S --needed "${MISSING_DOCKAPPS_AUR[@]}"
       log "AUR dockapps installed"
     fi
+  fi
+fi
+
+# System tray helpers (official repo): needed for the wmsystemtray dockapp to
+# show a speaker-volume icon (pasystray) and to proxy SNI-only apps like
+# Equibop/Discord into the tray (snixembed).
+MISSING_TRAY=()
+for pkg in "${TRAY_PKGS[@]}"; do
+  check_installed "$pkg" || MISSING_TRAY+=("$pkg")
+done
+
+if [[ ${#MISSING_TRAY[@]} -gt 0 ]]; then
+  warn "Missing tray helpers: ${MISSING_TRAY[*]}"
+  info "Install tray helpers from pacman? (y/n)"
+  read -r yn || true
+  if [[ "${yn:-}" =~ ^[Yy]$ ]]; then
+    sudo pacman -S --needed "${MISSING_TRAY[@]}"
+    log "Tray helpers installed"
   fi
 fi
 
@@ -698,6 +723,7 @@ echo ""
 log "Core packages: ${#CORE_PKGS[@]} checked, ${#MISSING_CORE[@]} missing"
 log "WindowMaker: $wm_build_status"
 log "Dockapps: ${#DOCKAPPS_PKGS[@]} checked"
+log "Tray helpers: pasystray, snixembed"
 log "Media/fetch: ffmpeg, chafa, anifetch-cli"
 log "Lock screen: betterlockscreen (AUR)"
 log "Cursor theme: bibata-cursor-theme ($CURSOR_THEME)"
