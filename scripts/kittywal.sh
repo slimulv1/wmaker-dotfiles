@@ -40,6 +40,12 @@ EOF
 grep -q '^include pywal.conf' "$KITTY_CONF" 2>/dev/null ||
   echo "include pywal.conf" >> "$KITTY_CONF"
 
+# Live reload for running kitty instances. kitty watches kitty.conf and
+# reloads the whole config (including pywal.conf) when it changes, so a
+# touch is enough to push the new colors without a socket/restart.
+touch "$KITTY_CONF"
+
+# Best-effort: if remote control is enabled, also push colors directly.
 if command -v kitty >/dev/null && kitty @ ls >/dev/null 2>&1; then
   kitty @ set-colors --all -c "$KITTY_PYWAL" 2>/dev/null || true
 fi

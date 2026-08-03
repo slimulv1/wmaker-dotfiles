@@ -33,6 +33,27 @@ XTerm*color12: $color12
 XTerm*color13: $color13
 XTerm*color14: $color14
 XTerm*color15: $color15
+! UXTerm is the UTF-8 variant of xterm; it needs its own class entries.
+UXTerm*foreground: $foreground
+UXTerm*background: $background
+UXTerm*cursorColor: $cursor
+UXTerm*borderColor: $background
+UXTerm*color0:  $color0
+UXTerm*color1:  $color1
+UXTerm*color2:  $color2
+UXTerm*color3:  $color3
+UXTerm*color4:  $color4
+UXTerm*color5:  $color5
+UXTerm*color6:  $color6
+UXTerm*color7:  $color7
+UXTerm*color8:  $color8
+UXTerm*color9:  $color9
+UXTerm*color10: $color10
+UXTerm*color11: $color11
+UXTerm*color12: $color12
+UXTerm*color13: $color13
+UXTerm*color14: $color14
+UXTerm*color15: $color15
 EOF
 
 if command -v xrdb >/dev/null; then
