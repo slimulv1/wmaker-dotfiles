@@ -2,6 +2,8 @@
 
 Dotfiles và script cài đặt WindowMaker trên Arch Linux / CachyOS.
 
+![WindowMaker desktop](screenshots/wmaker.png)
+
 ## Cài đặt
 
 ```bash
