@@ -32,7 +32,6 @@ $HOME/GNUstep/scripts/set-icon-theme.sh
 nm-applet &
 dunst &
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
-$HOME/GNUstep/scripts/Cachy-Update-Checker &
 xset m 20/10 4
 
 xset dpms 500

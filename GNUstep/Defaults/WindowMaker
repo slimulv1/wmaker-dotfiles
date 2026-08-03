@@ -1,11 +1,12 @@
 {
-  FTitleColor = "#121207";
-  DontLinkWorkspaces = NO;
+  FTitleColor = "#19161d";
   FrameBorderColor = "#1a1b26";
+  DontLinkWorkspaces = NO;
   MenuDisabledColor = gray40;
   KeychainCancelKey = Escape;
-  IconTitleBack = "#121207";
+  IconTitleBack = "#19161d";
   HotCornerEdge = 2;
+  MoveToWorkspace9Key = "Shift+Mod4+9";
   PixmapPath = (
     "/home/magnus/GNUstep/Library/WindowMaker/Pixmaps",
     "/home/magnus/GNUstep/Library/WindowMaker/Backgrounds",
@@ -15,10 +16,11 @@
     "/home/magnus/GNUstep/Library/WindowMaker/CachedPixmaps",
     "/usr/share/icons"
   );
-  MoveToWorkspace9Key = "Shift+Mod4+9";
-  FTitleBack = (solid, "#404f43");
+  FTitleBack = (solid, "#8442d7");
   ClipTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
+  MiniwindowPreviewBalloons = YES;
   MaximizeKey = "Mod4+S";
+  MouseForwardButtonAction = MoveToNextWindow;
   IconTitleFont = "CaskaydiaCove Nerd Font:pixelsize=9";
   MoveToWorkspace7Key = "Shift+Mod4+7";
   LargeDisplayFont = "CaskaydiaCove Nerd Font:pixelsize=24";
@@ -27,36 +29,44 @@
   CycleAllWorkspaces = YES;
   CenterKey = None;
   MoveDisplay = corner;
-  IconTitleColor = "#313b32";
+  IconTitleColor = "#a872eb";
   MoveToWorkspace2Key = "Shift+Mod4+2";
-  MenuTitleColor = "#121207";
+  MenuTitleColor = "#19161d";
   MarkUnsetKey = "Mod4+u";
-  MenuTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
   HotCorners = NO;
-  MoveTo6to12Head = None;
+  MenuTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
   SmoothWorkspaceBack = YES;
+  EnableWorkspacePager = YES;
+  MoveTo6to12Head = None;
   DbClickFullScreen = NO;
-  IconPosition = brv;
+  IconPosition = brh;
+  ShadeSpeed = medium;
   NoWindowOverDock = YES;
-  WorkspaceBack = (mpixmap, "/home/magnus/Pictures/Wallpapers/gruvbox.jpg", 121207);
-  HighlightTextColor = "#313b32";
+  WorkspaceBack = (
+    mpixmap,
+    "/home/magnus/Pictures/Wallpapers/wallhaven-exwgmr.png",
+    19161d
+  );
+  HighlightTextColor = "#a872eb";
   EnforceIconMargin = YES;
   HelpBalloons = YES;
   AutoArrangeIcons = YES;
   AppIconBalloons = YES;
-  ClipTitleColor = "#121207";
+  ClipTitleColor = "#19161d";
   MoveTo12to6Head = None;
   HotCornerActions = (None, None, None, None);
   FrameFocusedBorderColor = "#1a1b26";
   WindowTitleFont = "CaskaydiaCove Nerd Font:bold:pixelsize=12";
-  MoveToWorkspace8Key = "Shift+Mod4+8";
   Terminal = xterm;
+  MoveToWorkspace8Key = "Shift+Mod4+8";
+  WrapAppiconsInDock = NO;
   Workspace8Key = "Mod4+8";
   Workspace9Key = "Mod4+9";
-  ResizebarBack = (solid, "#425046");
+  ResizebarBack = (solid, "#54288a");
   MoveToWorkspace6Key = "Shift+Mod4+6";
   Workspace4Key = "Mod4+4";
-  MouseWheelFocus = NO;
+  MouseWheelFocus = YES;
+  MouseBackwardButtonAction = MoveToPrevWindow;
   Workspace5Key = "Mod4+5";
   KbdModeLock = NO;
   Workspace6Key = "Mod4+6";
@@ -72,29 +82,32 @@
   ToggleKbdModeKey = None;
   MiniwindowTitleBalloons = YES;
   ShadeKey = "Mod4+Shift+Up";
-  MenuTextBack = (solid, "#425046");
-  RaiseAppIconsWhenBouncing = YES;
+  MenuTextBack = (solid, "#54288a");
+  ColormapSize = 6;
   WindowPlacement = center;
-  HotCornerDelay = 250;
+  RaiseAppIconsWhenBouncing = YES;
   CycleWorkspaces = YES;
+  HotCornerDelay = 250;
   TitleJustify = left;
+  MenuTextColor = "#d0c8da";
   SingleClickLaunch = YES;
-  MenuTextColor = "#121207";
-  IconBack = (solid, "#404f43");
+  IconBack = (solid, "#8442d7");
   AntialiasedText = YES;
   MoveToWorkspace5Key = "Shift+Mod4+5";
   MarkSwapKey = "Mod4+x";
   MenuTextFont = "CaskaydiaCove Nerd Font:pixelsize=12";
+  NoWindowOverIcons = YES;
   AdvanceToNewWorkspace = YES;
-  MenuTitleBack = (solid, "#404f43");
-  DisableMiniwindows = YES;
+  MenuTitleBack = (solid, "#8442d7");
+  MouseWheelAction = SwitchWindows;
   MarkBringKey = "Mod4+k";
   CloseKey = "Mod4+Q";
-  HighlightColor = "#121207";
+  HighlightColor = "#19161d";
   FocusMode = sloppy;
   FocusWindowUpKey = "Mod4+Up";
   MoveToWorkspace3Key = "Shift+Mod4+3";
   CClipTitleColor = gray20;
+  IconSlideSpeed = medium;
   MenuStyle = flat;
   IconPath = (
     "/home/magnus/GNUstep/Library/Icons",
@@ -108,14 +121,13 @@
   FocusWindowDownKey = "Mod4+Down";
   ModifierKey = Mod4;
   MarkSetKey = "Mod4+m";
-  PTitleBack = (solid, "#425046");
+  PTitleBack = (solid, "#54288a");
   SaveSessionOnExit = YES;
-  UTitleColor = "#c3c3c1";
   ViKeyMenus = YES;
-  UTitleBack = (solid, "#425046");
+  UTitleColor = "#d0c8da";
   CirculateRaise = YES;
-  PTitleColor = "#c3c3c1";
-  ResizeDisplay = corner;
+  UTitleBack = (solid, "#54288a");
+  PTitleColor = "#d0c8da";
   WindowListAppIcons = YES;
   MarkJumpKey = "Mod4+j";
   KeychainTimeoutDelay = 1000;

@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 
 KEYBINDS=(
-  "Mod4+Return:Terminal (kitty):kitty"
+  "Mod4+Return:Terminal (xterm):xterm"
   "Mod4+r:Rofi Launcher:rofi -show drun"
   "Mod4+w:Change Wallpaper:/home/magnus/GNUstep/scripts/wallpaper.sh"
   "Mod4+f:File Browser:rofi -show filebrowser"

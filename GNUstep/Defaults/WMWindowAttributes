@@ -21,7 +21,7 @@
     Icon = "xfce4-taskmanager.Xfce4-taskmanager.xpm";
   };
   xterm.XTerm = {
-    Icon = GNUterm.tiff;
+    Icon = xterm.XTerm.xpm;
   };
   "polkit-gnome-authentication-agent-1.Polkit-gnome-authentication-agent-1" = {
     Icon = "polkit-gnome-authentication-agent-1.Polkit-gnome-authentication-agent-1.xpm";

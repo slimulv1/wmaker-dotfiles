@@ -1,6 +1,6 @@
 [colors]
-	background = "#121207"
-	foreground = "#404f43"
+	background = "#19161d"
+	foreground = "#8442d7"
 
 [global]
     font = "Font Awesome 5 Free Regular 14, CaskaydiaCove Nerd Font Light 13"
@@ -65,5 +65,5 @@
     timeout = 10
 
 [urgency_critical]
-	frame_color = "#404f43"
+	frame_color = "#8442d7"
     timeout = 0

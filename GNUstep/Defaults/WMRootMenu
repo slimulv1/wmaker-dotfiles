@@ -21,7 +21,7 @@
     (
       Development,
       (VScode, SHORTCUT, "Mod4+c", EXEC, code),
-      (OpenCode, SHORTCUT, "Mod4+a", EXEC, "xterm -e opencode")
+      (OpenCode, SHORTCUT, "Mod4+a", EXEC, "kitty -e opencode")
     ),
     (
       "Window Maker",

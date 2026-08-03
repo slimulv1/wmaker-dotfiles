@@ -61,8 +61,8 @@ if [ "$LATEST_HASH" != "$LAST_BUILT" ] && [ -n "$LATEST_HASH" ]; then
             xfce4-terminal --title="Window Maker Rebuild" -e "$REBUILD_SCRIPT" &
         elif command -v alacritty &>/dev/null; then
             alacritty --title "Window Maker Rebuild" -e "$REBUILD_SCRIPT" &
-        elif command -v kitty &>/dev/null; then
-            kitty --title "Window Maker Rebuild" "$REBUILD_SCRIPT" &
+        elif command -v xterm &>/dev/null; then
+            xterm --title "Window Maker Rebuild" "$REBUILD_SCRIPT" &
         elif command -v rxvt &>/dev/null; then
             rxvt -title "Window Maker Rebuild" -e "$REBUILD_SCRIPT" &
         else
