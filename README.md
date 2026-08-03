@@ -44,7 +44,8 @@ Script cài các gói sau:
 
 - Đăng nhập lại để áp dụng cursor theme.
 - `WPrefs` để tinh chỉnh WindowMaker.
-- Đặt ảnh trong `~/Pictures/Wallpapers/`, chạy `~/GNUstep/scripts/wallpaper.sh` để đổi wallpaper + đồng bộ màu. Cần `wpg` (wpgtk, AUR): `yay -S wpgtk`.
+- Super + / để hiển thị keybinds
+- Đặt ảnh trong `~/Pictures/Wallpapers/`, chạy `~/GNUstep/scripts/wallpaper.sh` Super + W để đổi wallpaper + đồng bộ màu. Cần `wpg` (wpgtk, AUR): `yay -S wpgtk`.
 
 ## Scripts
 
