@@ -18,8 +18,12 @@ SELECTED_WALLPAPER=$(echo -e "$ROFI_MENU" | rofi -dmenu \
   -markup-rows)
 
 if [[ -n "$SELECTED_WALLPAPER" ]]; then
-  SELECTED_PATH="$WALLPAPER_DIR/$SELECTED_WALLPAPER"
+  SELECTED_PATH=$(printf '%s\n' "$WALLPAPER_FILES" | grep -Fx "$WALLPAPER_DIR/$SELECTED_WALLPAPER" | head -1)
+  if [[ -z "$SELECTED_PATH" ]]; then
+    SELECTED_PATH="${WALLPAPER_DIR%/}/$SELECTED_WALLPAPER"
+  fi
   wpg -a "$SELECTED_PATH" && wpg -s "$SELECTED_PATH" || { notify-send "Wallpaper" "Failed to apply $SELECTED_WALLPAPER"; exit 1; }
+  walgen.py "$SELECTED_PATH" >/dev/null 2>&1
   wmwal.sh && notify-send "Wallpaper" "WindowMaker theme updated"
   dunstwal.sh && notify-send "Wallpaper" "Dunst theme updated"
   conkywal.sh
@@ -28,7 +32,7 @@ if [[ -n "$SELECTED_WALLPAPER" ]]; then
   update-opencode-theme.sh
   cat > "$HOME/GNUstep/scripts/fehbg.sh" <<-EOF
 #!/bin/sh
-feh --no-fehbg --bg-fill '$SELECTED_PATH'
+feh --no-fehbg --bg-fill '${SELECTED_PATH//\'/\'\\\'\'}'
 EOF
   chmod +x "$HOME/GNUstep/scripts/fehbg.sh"
   notify-send "Wallpaper" "Theme applied successfully"

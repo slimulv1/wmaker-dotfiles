@@ -6,7 +6,12 @@ WAL_COLORS="$HOME/.cache/wal/colors.sh"
 if [ -f "$WAL_COLORS" ]; then
   . "$WAL_COLORS"
   FG=${foreground#'#'}
-  C4=${color4#'#'}
+  if [ -f "$HOME/.cache/wal/accents" ]; then
+    . "$HOME/.cache/wal/accents"
+    C4=${accent#'#'}
+  else
+    C4=${color4#'#'}
+  fi
 else
   FG="c3c1c1"
   C4="FD2D6B"

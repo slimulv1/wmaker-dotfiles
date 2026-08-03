@@ -11,7 +11,12 @@ DUNSTRC="$HOME/.config/dunst/dunstrc"
 cp "$DUNSTRC" "$DUNSTRC.bak" 2>/dev/null
 
 kolor00=$(sed -n 1p ~/.cache/wal/colors)
-kolor04=$(sed -n 5p ~/.cache/wal/colors)
+if [ -f "$HOME/.cache/wal/accents" ]; then
+  . "$HOME/.cache/wal/accents"
+  kolor04="$accent"
+else
+  kolor04=$(sed -n 5p ~/.cache/wal/colors)
+fi
 
 sed -i "/^\[colors\]/,/^\[/{s/^[[:space:]]*background = .*/	background = \"$kolor00\"/}" "$DUNSTRC"
 sed -i "/^\[colors\]/,/^\[/{s/^[[:space:]]*foreground = .*/	foreground = \"$kolor04\"/}" "$DUNSTRC"

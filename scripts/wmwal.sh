@@ -1,5 +1,11 @@
 #!/bin/sh
 . "$HOME/.cache/wal/colors.sh"
+if [ -f "$HOME/.cache/wal/accents" ]; then
+  . "$HOME/.cache/wal/accents"
+else
+  accent="${accent:-$color4}"
+  accent_dim="${accent_dim:-$color5}"
+fi
 echo "{
   WindowTitleFont = \"CaskaydiaCove Nerd Font:bold:pixelsize=12\";
   MenuTitleFont = \"CaskaydiaCove Nerd Font:bold:pixelsize=12\";
@@ -15,16 +21,16 @@ echo "{
   FTitleColor = \"${color0}\";
   PTitleColor = \"${color7}\";
   UTitleColor = \"${color7}\";
-  FTitleBack = (solid, \"${color4}\");
-  PTitleBack = (solid, \"${color5}\");
-  UTitleBack = (solid, \"${color5}\");
-  ResizebarBack = (solid, \"${color5}\");
+  FTitleBack = (solid, \"${accent}\");
+  PTitleBack = (solid, \"${accent_dim}\");
+  UTitleBack = (solid, \"${accent_dim}\");
+  ResizebarBack = (solid, \"${accent_dim}\");
   MenuTitleColor = \"${color0}\";
-  MenuTextColor = \"${color0}\";
+  MenuTextColor = \"${color7}\";
   MenuDisabledColor = gray40;
-  MenuTitleBack = (solid, \"${color4}\");
-  MenuTextBack = (solid, \"${color5}\");
-  IconBack = (solid, \"${color4}\");
+  MenuTitleBack = (solid, \"${accent}\");
+  MenuTextBack = (solid, \"${accent_dim}\");
+  IconBack = (solid, \"${accent}\");
   IconTitleColor = \"${color10}\";
   IconTitleBack = \"${color0}\";
   MenuStyle = flat;
