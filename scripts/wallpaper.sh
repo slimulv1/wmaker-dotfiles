@@ -22,6 +22,9 @@ if [[ -n "$SELECTED_WALLPAPER" ]]; then
   if [[ -z "$SELECTED_PATH" ]]; then
     SELECTED_PATH="${WALLPAPER_DIR%/}/$SELECTED_WALLPAPER"
   fi
+  # Invalidate the previous wallpaper's color cache before applying the new
+  # one, so no stale colors survive. wpg regenerates all template files fresh.
+  rm -rf "$HOME/.cache/wal"
   wpg -a "$SELECTED_PATH" && wpg -s "$SELECTED_PATH" || { notify-send "Wallpaper" "Failed to apply $SELECTED_WALLPAPER"; exit 1; }
   walgen.py "$SELECTED_PATH" >/dev/null 2>&1
   wmwal.sh && notify-send "Wallpaper" "WindowMaker theme updated"
