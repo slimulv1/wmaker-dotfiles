@@ -1,10 +1,37 @@
-# wmaker-dotfiles
+# WMaker
 
-Dotfiles và script cài đặt WindowMaker trên Arch Linux / CachyOS.
+<p><br/></p>
+<p align="center">
+  <img src="assets/wmaker-logo.png" alt="WMaker Logo" style="width: 192px" />
+</p>
+<p><br/></p>
 
-![WindowMaker desktop](screenshots/wmaker.png)
+**WindowMaker dotfiles that doesn't suck.**
 
-## Cài đặt
+Dotfiles + script cài đặt WindowMaker trên **Arch / CachyOS** — build từ git master, phân kênh màu toàn hệ thống, đầy đủ dockapps và setup một chạm.
+
+<div align="center">
+
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
+[![CachyOS](https://img.shields.io/badge/CachyOS-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://cachyos.org)
+[![WindowMaker](https://img.shields.io/badge/WindowMaker-2b1d3d?style=for-the-badge&logo=linux&logoColor=white)](https://www.windowmaker.org)
+
+[![License](https://img.shields.io/github/license/slimulv1/wmaker-dotfiles?style=flat)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/slimulv1/wmaker-dotfiles?style=flat)](https://github.com/slimulv1/wmaker-dotfiles/commits/main)
+
+</div>
+
+---
+
+## Preview
+
+<p><br/></p>
+<p align="center">
+  <img src="screenshots/wmaker.png" alt="WindowMaker Desktop" />
+</p>
+<p><br/></p>
+
+## Quick Start
 
 ```bash
 git clone https://github.com/slimulv1/wmaker-dotfiles.git
@@ -13,8 +40,7 @@ cd wmaker-dotfiles
 ```
 
 Script deploy configs vào `~`, cài packages, build WindowMaker từ git master.
-Trả lời `y/n` cho từng bước; trả lời `n` để bỏ qua phần tương ứng.
-Nếu chưa có AUR helper, script sẽ hỏi cài `yay`.
+Trả lời `y/n` cho từng bước; trả lời `n` để bỏ qua phần tương ứng. Nếu chưa có AUR helper, script sẽ hỏi cài `yay`.
 
 ## Yêu cầu
 
@@ -44,8 +70,8 @@ Script cài các gói sau:
 
 - Đăng nhập lại để áp dụng cursor theme.
 - `WPrefs` để tinh chỉnh WindowMaker.
-- Super + / để hiển thị keybinds
-- Đặt ảnh trong `~/Pictures/Wallpapers/`, chạy `~/GNUstep/scripts/wallpaper.sh` Super + W để đổi wallpaper + đồng bộ màu. Cần `wpg` (wpgtk, AUR): `yay -S wpgtk`.
+- `Super + /` để hiển thị keybinds.
+- Đặt ảnh trong `~/Pictures/Wallpapers/`, chạy `~/GNUstep/scripts/wallpaper.sh` (`Super + W`) để đổi wallpaper + đồng bộ màu. Cần `wpg` (wpgtk, AUR): `yay -S wpgtk`.
 
 ## Scripts
 
@@ -78,3 +104,7 @@ wmaker-dotfiles/
 - `sxhkd` và `fcitx5` được cài và khởi động nhưng repo không ship config riêng.
 - Không có AUR helper mà trả lời `n` → bỏ qua toàn bộ package AUR.
 - Chạy lại lần hai: script dùng `--needed`, không cài lại những gì đã có.
+
+---
+
+*Built with 🖤 by Arisa.*

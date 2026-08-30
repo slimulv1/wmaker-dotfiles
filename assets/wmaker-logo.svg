@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- window frame -->
+  <rect x="90" y="90" width="332" height="290" rx="22" fill="#c4b5fd" stroke="#2b1d3d" stroke-width="9"/>
+  <!-- title bar -->
+  <path d="M 90 112 L 422 112 L 422 160 L 90 160 Z" fill="#9f7aea" stroke="#2b1d3d" stroke-width="9" stroke-linejoin="round"/>
+  <!-- window control dots -->
+  <circle cx="140" cy="136" r="14" fill="#ef4444" stroke="#2b1d3d" stroke-width="6"/>
+  <circle cx="180" cy="136" r="14" fill="#facc15" stroke="#2b1d3d" stroke-width="6"/>
+  <circle cx="220" cy="136" r="14" fill="#22c55e" stroke="#2b1d3d" stroke-width="6"/>
+  <!-- face in window -->
+  <ellipse cx="212" cy="268" rx="14" ry="18" fill="#2b1d3d"/>
+  <ellipse cx="300" cy="268" rx="14" ry="18" fill="#2b1d3d"/>
+  <circle cx="217" cy="262" r="5" fill="#fff" opacity="0.9"/>
+  <circle cx="305" cy="262" r="5" fill="#fff" opacity="0.9"/>
+  <path d="M 244 296 Q 256 314 268 296" stroke="#2b1d3d" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="184" cy="304" rx="18" ry="9" fill="#f9a8d4" opacity="0.5"/>
+  <ellipse cx="328" cy="304" rx="18" ry="9" fill="#f9a8d4" opacity="0.5"/>
+  <!-- window content lines -->
+  <path d="M 120 180 L 392 180 M 120 202 L 360 202" stroke="#2b1d3d" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+  <!-- label -->
+  <text x="256" y="472" font-family="Arial, sans-serif" font-size="34" font-weight="bold" letter-spacing="6" fill="#2b1d3d" text-anchor="middle">WMAKER</text>
+</svg>
