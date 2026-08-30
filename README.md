@@ -6,7 +6,7 @@
 </p>
 <p><br/></p>
 
-**WindowMaker dotfiles that doesn't suck.**
+**Someone open the windows — it's cozy in here.**
 
 Dotfiles + script cài đặt WindowMaker trên **Arch / CachyOS** — build từ git master, phân kênh màu toàn hệ thống, đầy đủ dockapps và setup một chạm.
 
